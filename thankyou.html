@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Placed - IVORY Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="https://i.pinimg.com/1200x/15/14/17/15141789d412c5732d3897f2bae0718a.jpg" alt="IVORY Logo">
+            <h1>IVORY</h1>
+        </div>
+    </header>
+
+    <main style="text-align:center; padding:50px;">
+        <h2>🎉 Your Order Has Been Placed!</h2>
+        <p>Thank you for shopping with IVORY Store.</p>
+        <p>Payment Method: <span id="payment-method"></span></p>
+        <p>Total Amount: ₹<span id="total-amount"></span></p>
+        <a href="index.html"><button style="margin-top:20px; padding:10px 20px;">Continue Shopping</button></a>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 IVORY Store. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Get data from localStorage
+        const payment = localStorage.getItem('paymentMethod');
+        const total = localStorage.getItem('cartTotal');
+        document.getElementById('payment-method').textContent = payment || "N/A";
+        document.getElementById('total-amount').textContent = total || "0";
+
+        // Clear cart data after order placed
+        localStorage.removeItem('cartTotal');
+        localStorage.removeItem('paymentMethod');
+    </script>
+</body>
+</html>
